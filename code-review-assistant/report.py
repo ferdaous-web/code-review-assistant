@@ -30,3 +30,20 @@ def print_report(issues: list[dict]) -> None:
         if i.get("suggestion"):
             print(f"   💡 {i['suggestion']}")
         print()
+
+
+def to_markdown(issues: list[dict]) -> str:
+    """Rapport au format Markdown (commentaire de Pull Request)."""
+    lines = ["## 🤖 Revue de code automatique", ""]
+    if not issues:
+        return "\n".join(lines + ["✅ Aucun problème détecté."])
+    lines.append(f"**{len(issues)} remarque(s)** trouvée(s) sur les lignes modifiées.")
+    lines.append("")
+    for i in issues:
+        icon = ICONS.get(i["severity"], "•")
+        lines.append(f"- {icon} **{i['file']}:{i['line']}** "
+                     f"`{i['severity']}` ({i.get('category', '?')}, {i['source']})")
+        lines.append(f"  - {i['message']}")
+        if i.get("suggestion"):
+            lines.append(f"  - 💡 {i['suggestion']}")
+    return "\n".join(lines)
