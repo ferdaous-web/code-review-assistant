@@ -1,0 +1,12 @@
+{
+  "bug_sql.py": [{"line": 6, "category": "sécurité"}],
+  "secret.py": [{"line": 1, "category": "sécurité"}, {"line": 2, "category": "sécurité"}],
+  "eval_use.py": [{"line": 3, "category": "sécurité"}],
+  "div_zero.py": [{"line": 3, "category": "bug"}],
+  "perf.py": [{"line": 4, "category": "performance"}],
+  "unused.py": [{"line": 1, "category": "style"}, {"line": 2, "category": "style"}, {"line": 6, "category": "style"}],
+  "shell_cmd.py": [{"line": 5, "category": "sécurité"}],
+  "mutable_default.py": [{"line": 1, "category": "bug"}],
+  "bare_except.py": [{"line": 4, "category": "bug"}],
+  "clean.py": []
+}
