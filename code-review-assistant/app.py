@@ -8,7 +8,7 @@ import tempfile
 import streamlit as st
 
 from evaluate import fake_diff
-from llm_review import review_with_llm
+from llm_review import PROVIDER, llm_available, review_with_llm
 from report import ICONS, merge
 from static_analysis import run_static
 
@@ -16,14 +16,15 @@ st.set_page_config(page_title="Assistant de revue de code", page_icon="🤖", la
 st.title("🤖 Assistant intelligent de revue de code")
 st.caption("Analyse statique (flake8 + bandit) combinée à un LLM")
 
-has_key = bool(os.environ.get("ANTHROPIC_API_KEY"))
+has_key = llm_available()
 
 # ---------- Barre latérale ----------
 with st.sidebar:
     st.header("Options")
+    st.caption(f"Fournisseur LLM : {PROVIDER}")
     use_llm = st.checkbox("Activer l'analyse par LLM", value=has_key, disabled=not has_key)
     if not has_key:
-        st.info("Clé ANTHROPIC_API_KEY absente : analyse statique seule.")
+        st.info("Aucun LLM disponible : analyse statique seule.")
     severities = st.multiselect("Gravités à afficher",
                                 ["critique", "important", "mineur"],
                                 default=["critique", "important", "mineur"])
