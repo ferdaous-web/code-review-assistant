@@ -14,7 +14,7 @@ from report import merge, print_report, to_markdown
 from static_analysis import changed_lines, run_static, split_diff_by_file
 
 # On ignore l'environnement virtuel et les fichiers de test volontairement bugués
-EXCLUDES = [":(exclude)venv", ":(exclude).venv", ":(exclude)tests/samples"]
+EXCLUDES = [":(exclude)venv", ":(exclude).venv", ":(exclude)tests"]
 
 
 def get_diff(base: str) -> str:

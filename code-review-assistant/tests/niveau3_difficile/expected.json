@@ -1,0 +1,78 @@
+{
+  "inventory.py": [
+    {
+      "line": 2,
+      "category": "bug",
+      "description": "dictionnaire partagé entre toutes les instances"
+    },
+    {
+      "line": 17,
+      "category": "bug",
+      "description": "stock négatif possible (aucune vérification)"
+    },
+    {
+      "line": 23,
+      "category": "bug",
+      "description": "division entière qui tronque les centimes"
+    }
+  ],
+  "bank.py": [
+    {
+      "line": 20,
+      "category": "bug",
+      "description": "impossible de retirer tout le solde"
+    },
+    {
+      "line": 27,
+      "category": "bug",
+      "description": "virement non atomique si la cible n'existe pas"
+    }
+  ],
+  "auth.py": [
+    {
+      "line": 10,
+      "category": "sécurité",
+      "description": "générateur non cryptographique pour un jeton"
+    },
+    {
+      "line": 16,
+      "category": "bug",
+      "description": "minutes ajoutées comme des secondes"
+    },
+    {
+      "line": 21,
+      "category": "sécurité",
+      "description": "comparaison non constante (timing)"
+    }
+  ],
+  "text_stats.py": [
+    {
+      "line": 11,
+      "category": "bug",
+      "description": "tri par mot au lieu de la fréquence"
+    },
+    {
+      "line": 14,
+      "category": "bug",
+      "description": "renvoie n-1 éléments"
+    },
+    {
+      "line": 22,
+      "category": "bug",
+      "description": "division par zéro si texte vide"
+    }
+  ],
+  "cache.py": [
+    {
+      "line": 12,
+      "category": "bug",
+      "description": "get ne marque pas l'entrée comme récente"
+    },
+    {
+      "line": 19,
+      "category": "bug",
+      "description": "supprime l'entrée la plus récente"
+    }
+  ],
+  "clean_service.py": []
+}
