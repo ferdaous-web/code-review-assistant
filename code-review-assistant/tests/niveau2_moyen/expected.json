@@ -1,0 +1,66 @@
+{
+  "recursion_no_base.py": [
+    {
+      "line": 2,
+      "category": "bug",
+      "description": "récursion sans cas d'arrêt"
+    }
+  ],
+  "identity_compare.py": [
+    {
+      "line": 2,
+      "category": "bug",
+      "description": "comparaison de chaînes avec is"
+    }
+  ],
+  "off_by_one.py": [
+    {
+      "line": 3,
+      "category": "bug",
+      "description": "index hors limites (décalage d'un)"
+    }
+  ],
+  "modify_while_iterating.py": [
+    {
+      "line": 3,
+      "category": "bug",
+      "description": "liste modifiée pendant l'itération"
+    }
+  ],
+  "weak_hash.py": [
+    {
+      "line": 5,
+      "category": "sécurité",
+      "description": "hachage MD5 pour mot de passe"
+    }
+  ],
+  "pickle_load.py": [
+    {
+      "line": 5,
+      "category": "sécurité",
+      "description": "désérialisation pickle non fiable"
+    }
+  ],
+  "insecure_request.py": [
+    {
+      "line": 5,
+      "category": "sécurité",
+      "description": "certificat TLS non vérifié"
+    }
+  ],
+  "wrong_variable.py": [
+    {
+      "line": 2,
+      "category": "bug",
+      "description": "mauvaise variable (first au lieu de last)"
+    }
+  ],
+  "missing_return.py": [
+    {
+      "line": 4,
+      "category": "bug",
+      "description": "aucun retour quand n vaut 0"
+    }
+  ],
+  "clean_utils.py": []
+}

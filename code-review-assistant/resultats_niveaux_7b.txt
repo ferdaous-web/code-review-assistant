@@ -1,0 +1,90 @@
+﻿  analysÚ : niveau1_facile/bug_sql.py
+  analysÚ : niveau1_facile/secret.py
+  analysÚ : niveau1_facile/eval_use.py
+  analysÚ : niveau1_facile/div_zero.py
+  analysÚ : niveau1_facile/perf.py
+  analysÚ : niveau1_facile/unused.py
+  analysÚ : niveau1_facile/shell_cmd.py
+  analysÚ : niveau1_facile/mutable_default.py
+  analysÚ : niveau1_facile/bare_except.py
+  analysÚ : niveau1_facile/clean.py
+
+=== niveau1_facile (10 fichiers, 12 bugs) ===
+Configuration    Remarques    Bugs  PrÚcision  Rappel     F1
+statique seule          11    9/12       0.82    0.75   0.78
+LLM seul                 8    9/12       1.00    0.75   0.86
+hybride                 16   12/12       0.88    1.00   0.93
+
+  Bug                                           statique seule        LLM seul         hybride
+  bug_sql.py:6                                             oui             oui             oui
+  secret.py:1                                              oui             oui             oui
+  secret.py:2                                              oui             oui             oui
+  eval_use.py:3                                            oui             oui             oui
+  div_zero.py:3                                            NON             oui             oui
+  perf.py:4                                                NON             oui             oui
+  unused.py:1                                              oui             NON             oui
+  unused.py:2                                              oui             NON             oui
+  unused.py:6                                              oui             NON             oui
+  shell_cmd.py:5                                           oui             oui             oui
+  mutable_default.py:1                                     NON             oui             oui
+  bare_except.py:4                                         oui             oui             oui
+  analysÚ : niveau2_moyen/recursion_no_base.py
+  analysÚ : niveau2_moyen/identity_compare.py
+  analysÚ : niveau2_moyen/off_by_one.py
+  analysÚ : niveau2_moyen/modify_while_iterating.py
+  analysÚ : niveau2_moyen/weak_hash.py
+  analysÚ : niveau2_moyen/pickle_load.py
+  analysÚ : niveau2_moyen/insecure_request.py
+  analysÚ : niveau2_moyen/wrong_variable.py
+  analysÚ : niveau2_moyen/missing_return.py
+  analysÚ : niveau2_moyen/clean_utils.py
+
+=== niveau2_moyen (10 fichiers, 9 bugs) ===
+Configuration    Remarques    Bugs  PrÚcision  Rappel     F1
+statique seule           5     4/9       0.80    0.44   0.57
+LLM seul                 7     7/9       1.00    0.78   0.88
+hybride                 11     8/9       0.91    0.89   0.90
+
+  Bug                                           statique seule        LLM seul         hybride
+  recursion_no_base.py:2 rÚcursion sans cas d              NON             oui             oui
+  identity_compare.py:2 comparaison de cha¯ne              oui             NON             oui
+  off_by_one.py:3 index hors limites (dÚcalag              NON             oui             oui
+  modify_while_iterating.py:3 liste modifiÚe               NON             oui             oui
+  weak_hash.py:5 hachage MD5 pour mot de pass              oui             oui             oui
+  pickle_load.py:5 dÚsÚrialisation pickle non              oui             oui             oui
+  insecure_request.py:5 certificat TLS non vÚ              oui             oui             oui
+  wrong_variable.py:2 mauvaise variable (firs              NON             oui             oui
+  missing_return.py:4 aucun retour quand n va              NON             NON             NON
+  analysÚ : niveau3_difficile/inventory.py
+  analysÚ : niveau3_difficile/bank.py
+  analysÚ : niveau3_difficile/auth.py
+  analysÚ : niveau3_difficile/text_stats.py
+  analysÚ : niveau3_difficile/cache.py
+  analysÚ : niveau3_difficile/clean_service.py
+
+=== niveau3_difficile (6 fichiers, 13 bugs) ===
+Configuration    Remarques    Bugs  PrÚcision  Rappel     F1
+statique seule           1    1/13       1.00    0.08   0.14
+LLM seul                 0    0/13       0.00    0.00   0.00
+hybride                  1    1/13       1.00    0.08   0.14
+
+  Bug                                           statique seule        LLM seul         hybride
+  inventory.py:2 dictionnaire partagÚ entre t              NON             NON             NON
+  inventory.py:17 stock nÚgatif possible (auc              NON             NON             NON
+  inventory.py:23 division entiÞre qui tronqu              NON             NON             NON
+  bank.py:20 impossible de retirer tout le so              NON             NON             NON
+  bank.py:27 virement non atomique si la cibl              NON             NON             NON
+  auth.py:10 gÚnÚrateur non cryptographique p              oui             NON             oui
+  auth.py:16 minutes ajoutÚes comme des secon              NON             NON             NON
+  auth.py:21 comparaison non constante (timin              NON             NON             NON
+  text_stats.py:11 tri par mot au lieu de la               NON             NON             NON
+  text_stats.py:14 renvoie n-1 ÚlÚments                    NON             NON             NON
+  text_stats.py:22 division par zÚro si texte              NON             NON             NON
+  cache.py:12 get ne marque pas l'entrÚe comm              NON             NON             NON
+  cache.py:19 supprime l'entrÚe la plus rÚcen              NON             NON             NON
+
+=== TOTAL (tous niveaux) ===
+Configuration    Remarques    Bugs  PrÚcision  Rappel     F1
+statique seule          17   14/34       0.82    0.41   0.55
+LLM seul                15   16/34       1.00    0.47   0.64
+hybride                 28   21/34       0.89    0.62   0.73

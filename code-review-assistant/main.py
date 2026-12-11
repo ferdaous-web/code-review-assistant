@@ -6,16 +6,15 @@ Usage :
     python main.py --base origin/main --markdown review.md   # pour la CI
 """
 import argparse
-import os
 import subprocess
 import sys
 
-from llm_review import review_with_llm
+from llm_review import llm_available, review_with_llm
 from report import merge, print_report, to_markdown
 from static_analysis import changed_lines, run_static, split_diff_by_file
 
 # On ignore l'environnement virtuel et les fichiers de test volontairement bugués
-EXCLUDES = [":(exclude)venv", ":(exclude).venv", ":(exclude)tests/samples"]
+EXCLUDES = [":(exclude)venv", ":(exclude).venv", ":(exclude)tests"]
 
 
 def get_diff(base: str) -> str:
@@ -40,9 +39,9 @@ def main() -> None:
                         help="écrit aussi le rapport en Markdown")
     args = parser.parse_args()
 
-    use_llm = not args.no_llm and bool(os.environ.get("ANTHROPIC_API_KEY"))
+    use_llm = not args.no_llm and llm_available()
     if not args.no_llm and not use_llm:
-        print("[!] ANTHROPIC_API_KEY absente : analyse statique seule.")
+        print("[!] Fournisseur LLM indisponible : analyse statique seule.")
 
     diff = get_diff(args.base)
     if not diff.strip():
@@ -58,7 +57,7 @@ def main() -> None:
         if use_llm:
             try:
                 all_issues += review_with_llm(path, file_diff)
-            except Exception as error:  # crédit insuffisant, réseau, etc.
+            except Exception as error:  # Ollama éteint, mémoire insuffisante, etc.
                 print(f"[!] LLM indisponible pour {path} : {error}")
 
     final = merge(all_issues)
